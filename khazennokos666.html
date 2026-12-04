@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<title>Khazen Nokos — Digital Services</title>
+<style>
+:root{--bg:#0b0d12;--panel:#121620;--panel2:#171d29;--line:#252d3b;--text:#f3f5f8;--muted:#8993a4;--red:#d12d4b;--red2:#9f1e38;--green:#65d6a0;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#32131f 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:252px;padding:25px 18px;background:#0e1118;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:3px 9px 30px}.brandmark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#ed4966,#8f1833);display:grid;place-items:center;font-weight:900;font-size:21px;box-shadow:0 8px 25px #b3214438}.brand strong{letter-spacing:2px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px}.navlabel{font-size:10px;color:#657083;letter-spacing:1.8px;padding:12px 12px 8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aab3c1;text-align:left;padding:11px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;transition:.2s}.nav button:hover,.nav button.active{background:#251722;color:white}.nav button.active{box-shadow:inset 2px 0 var(--red)}.ico{width:19px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;border-top:1px solid var(--line);padding:17px 7px 0;color:var(--muted);font-size:11px}.sidebottom b{color:#e6e9ef;display:block;font-size:12px;margin-bottom:4px}
+.main{margin-left:252px;padding:27px clamp(18px,4vw,52px) 55px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:30px}.crumb{color:var(--muted);font-size:13px}.crumb b{color:#fff;font-weight:600}.topright{display:flex;align-items:center;gap:10px}.iconbtn{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);color:#dce1e9;border-radius:12px}.avatar{width:38px;height:38px;border-radius:50%;background:#39202a;color:#ff9bae;display:grid;place-items:center;font-weight:700}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.eyebrow{color:#ef7188;font-size:11px;letter-spacing:2px;font-weight:700}.heading{font-size:clamp(25px,3vw,34px);letter-spacing:-1.1px;margin:5px 0 7px}.sub{color:var(--muted);margin:0}.hero{background:linear-gradient(110deg,#21141e,#171923 58%,#171c27);border:1px solid #472433;border-radius:22px;padding:27px 29px;position:relative;overflow:hidden;margin:25px 0}.hero:after{content:"K";position:absolute;right:7%;top:-75px;font-size:260px;line-height:1;color:#ffffff06;font-weight:900;pointer-events:none}.hero h2{font-size:23px;margin:7px 0}.hero p{color:#aeb5c2;max-width:490px;margin:0 0 19px}.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--red);color:white;font-weight:650;box-shadow:0 7px 20px #c52b4930;transition:.2s}.btn:hover{background:#e13b5b;transform:translateY(-1px)}.btn.secondary{background:#222a38;box-shadow:none;border:1px solid #30394a;color:#e8ebf1}.btn.ghost{background:transparent;box-shadow:none;border:1px solid var(--line);color:#dce1e9}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#151a25,#11151e);border:1px solid var(--line);border-radius:var(--radius);padding:19px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.staticon{width:34px;height:34px;border-radius:10px;background:#2a1a25;color:#ff8399;display:grid;place-items:center}.statvalue{font-size:25px;font-weight:750;letter-spacing:-.7px;margin:13px 0 2px}.statfoot{font-size:11px;color:#748093}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 13px;gap:10px}.sectionhead h3{margin:0;font-size:16px}.servers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.server{padding:17px;border:1px solid var(--line);background:#131822;border-radius:15px;cursor:pointer;transition:.2s}.server:hover,.server.selected{border-color:#d13b59;background:#211722}.server .num{color:#f0788e;font-size:10px;letter-spacing:1.4px}.server h4{margin:7px 0 3px}.server p{margin:0;color:var(--muted);font-size:12px}.status{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:11px;margin-top:13px}.dot{width:6px;height:6px;border-radius:50%;background:var(--green)}.quickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.quick{background:#141a24;border:1px solid var(--line);border-radius:15px;padding:17px;text-align:left;color:white}.quick:hover{border-color:#854052}.quick .qico{font-size:21px;margin-bottom:12px}.quick b{display:block;font-size:13px}.quick small{color:var(--muted);font-size:11px}.contentgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;color:#aab3c1}.field input,.field select{width:100%;background:#0e131c;color:#eef1f6;border:1px solid #303949;border-radius:10px;padding:12px 13px;outline:none}.field input:focus,.field select:focus{border-color:#c63a57}.field select option{background:#121620}.muted{color:var(--muted)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}.table{width:100%;border-collapse:collapse;min-width:540px}.table th,.table td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:#8792a3;background:#141a24;font-weight:600}.table td{color:#d8dde6}.table tr:last-child td{border-bottom:0}.pill{padding:4px 8px;border-radius:20px;background:#172c27;color:#77d9a9;font-size:10px}.pill.pending{background:#302819;color:#e7bd6c}.empty{padding:35px;text-align:center;color:var(--muted);font-size:13px}.notice{border:1px solid #45303a;background:#211820;border-radius:13px;padding:13px 15px;color:#c9aab2;font-size:12px;margin-top:15px}.settingsrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.settingsrow:last-child{border:0}.settingsrow b{font-size:13px}.settingsrow small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.mobilebar{display:none}.loginwrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0,#3b1423,transparent 55%),var(--bg)}.loginbox{width:min(430px,100%);background:#121722;border:1px solid #303342;border-radius:23px;padding:34px;box-shadow:0 25px 90px #0008}.loginbrand{display:flex;justify-content:center;margin-bottom:24px}.loginbox h1{text-align:center;font-size:25px;margin:0 0 7px}.loginbox>p{text-align:center;color:var(--muted);font-size:13px;margin:0 0 25px}.googlebtn{width:100%;background:#f5f5f5;color:#1c1c1c;border:0;border-radius:11px;padding:13px;font-weight:650}.demo{text-align:center;font-size:10px;color:#788293;margin-top:15px}.toast{position:fixed;right:22px;bottom:22px;background:#202936;border:1px solid #3a4658;padding:13px 17px;border-radius:12px;box-shadow:0 12px 35px #0008;z-index:20;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;font-size:13px}.toast.show{opacity:1;transform:none}.modalback{display:none;position:fixed;inset:0;background:#0009;z-index:15;place-items:center;padding:18px}.modalback.show{display:grid}.modal{width:min(420px,100%);background:#151b26;border:1px solid #374052;border-radius:18px;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h3{margin:0}.close{border:0;background:transparent;color:#aab3c1;font-size:22px}.mobiletitle{display:none}
+@media(max-width:1000px){.sidebar{width:218px}.main{margin-left:218px;padding-inline:25px}.quickgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.sidebar{display:none}.main{margin:0;padding:18px 15px 92px}.topbar{margin-bottom:23px}.mobiletitle{display:block;font-weight:750;letter-spacing:1.5px}.crumb{display:none}.stats{grid-template-columns:1fr 1fr}.stats .card:last-child{grid-column:span 2}.servers{grid-template-columns:1fr}.contentgrid{grid-template-columns:1fr}.hero{padding:22px 19px}.hero:after{right:-20px;font-size:190px}.quickgrid{grid-template-columns:1fr 1fr}.mobilebar{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);bottom:0;left:0;right:0;background:#0e121b;border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:10}.mobilebar button{border:0;background:none;color:#8490a1;font-size:10px;padding:5px 0;display:grid;justify-items:center;gap:3px}.mobilebar button.active{color:#f27a91}.mobilebar span{font-size:18px}.topright .userlabel{display:none}.sectionhead{margin-top:23px}.loginbox{padding:27px 22px}}
+@media(max-width:380px){.stats{grid-template-columns:1fr}.stats .card:last-child{grid-column:auto}.statvalue{font-size:22px}}
+
+/* ===== Buttons v2 ===== */
+:root{--ease:cubic-bezier(.22,.7,.2,1)}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.googlebtn,.quick,.iconbtn,.nav button,.mobilebar button,.server,.close{
+  transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),box-shadow .18s var(--ease),transform .18s var(--ease)}
+.btn{background:linear-gradient(180deg,#dc3553,#c32846);
+  box-shadow:inset 0 1px 0 #ffffff26,0 1px 2px #0006,0 6px 16px -6px #d12d4b80}
+.btn.secondary{background:#1e2635;border:1px solid #2f3a4d;box-shadow:inset 0 1px 0 #ffffff0a}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.5;pointer-events:none}
+a.btn{display:inline-block;text-decoration:none;line-height:1.5}
+.btn:active,.googlebtn:active,.quick:active,.iconbtn:active,.server:active{transform:scale(.97);transition-duration:.08s}
+.btn:not(.secondary):not(.ghost):active{box-shadow:inset 0 1px 0 #ffffff1a,0 1px 2px #0006}
+.btn:focus-visible,.googlebtn:focus-visible,.quick:focus-visible,.iconbtn:focus-visible,.nav button:focus-visible,.close:focus-visible{outline:2px solid #f27a91;outline-offset:2px}
+@media(hover:none){
+  .btn:hover{transform:none}
+  .btn:not(.secondary):not(.ghost):hover{background:linear-gradient(180deg,#dc3553,#c32846)}
+  .btn.secondary:hover{background:#1e2635}
+  .btn.ghost:hover{background:transparent}
+  .quick:hover{border-color:var(--line)}
+  .nav button:not(.active):hover{background:transparent;color:#aab3c1}
+}
+@media(hover:hover){
+  .btn:not(.secondary):not(.ghost):hover{background:linear-gradient(180deg,#e8405e,#d12d4b);transform:translateY(-1px);box-shadow:inset 0 1px 0 #ffffff30,0 1px 2px #0006,0 10px 22px -8px #d12d4bb0}
+  .btn.secondary:hover{background:#263044;border-color:#415069;transform:translateY(-1px)}
+  .btn.ghost:hover{background:#ffffff08;border-color:#46536a}
+  .googlebtn:hover{background:#fff;transform:translateY(-1px);box-shadow:0 8px 22px -12px #ffffff80}
+  .quick:hover{transform:translateY(-2px);border-color:#854052;background:#18202c}
+  .iconbtn:hover{background:#1a2130;border-color:#38445a}
+  .nav button:hover{background:#1c1a24;color:#fff}
+  .nav button.active:hover{background:#251722}
+  .server:hover{transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ===== UI polish v2 ===== */
+::selection{background:#d12d4b66;color:#fff}
+html{scrollbar-width:thin;scrollbar-color:#2b3445 transparent}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#2b3445;border-radius:9px;border:2px solid var(--bg)}
+body{-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+.statvalue,.table td,.settingsrow small{font-variant-numeric:tabular-nums}
+
+/* kartu */
+.card{position:relative;box-shadow:inset 0 1px 0 #ffffff08,0 12px 30px -22px #000;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.stats .card:hover{border-color:#34404f}
+.staticon{border:1px solid #3a2231;font-size:14px}
+.statvalue{background:linear-gradient(180deg,#fff,#c4cbd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px}
+.eyebrow:not([style*="center"])::before{content:"";width:14px;height:1px;background:currentColor;opacity:.7}
+.heading{background:linear-gradient(180deg,#fff 30%,#b9c0cd);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* hero */
+.hero{border-color:#4d2738;box-shadow:inset 0 1px 0 #ffffff0d,0 24px 50px -30px #d12d4b66}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(520px 200px at 0 0,#d12d4b24,transparent 70%);pointer-events:none}
+.hero>*{position:relative}
+
+/* sidebar & nav */
+.sidebar{background:linear-gradient(180deg,#10131b,#0d1017)}
+.nav button{position:relative;font-size:14px}
+.nav button .ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:#161b26;border:1px solid #232b3a;transition:inherit}
+.nav button.active{box-shadow:none;background:linear-gradient(90deg,#2a1823,#1c1722 90%)}
+.nav button.active::before{content:"";position:absolute;left:-18px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--red);box-shadow:0 0 12px #d12d4b99}
+.nav button.active .ico{background:#3a1b29;border-color:#5a2a3d;color:#ff9bae}
+.mobilebar button{position:relative}
+.mobilebar button.active::before{content:"";position:absolute;top:-8px;width:22px;height:2px;border-radius:2px;background:var(--red)}
+.topbar{padding-bottom:18px;border-bottom:1px solid #1a202c}
+.avatar{border:1px solid #5a2a3d;background:linear-gradient(145deg,#4a2433,#2e1822)}
+
+/* server */
+.server{position:relative;overflow:hidden}
+.server.selected{box-shadow:0 0 0 1px #d13b59,0 14px 30px -18px #d12d4b99}
+.server.selected::after{content:"✓";position:absolute;top:13px;right:13px;width:20px;height:20px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:11px;font-weight:700}
+.dot{box-shadow:0 0 0 0 #65d6a066;animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 6px #65d6a000}100%{box-shadow:0 0 0 0 #65d6a000}}
+.quick .qico{width:38px;height:38px;border-radius:11px;background:#1c2230;border:1px solid #29324280;display:grid;place-items:center;font-size:17px;transition:inherit}
+.quick:hover .qico{background:#2a1a25;border-color:#5a2a3d;color:#ff9bae}
+
+/* form */
+.field input,.field select{transition:border-color .18s var(--ease),box-shadow .18s var(--ease),background-color .18s var(--ease)}
+.field input::placeholder{color:#59647a}
+.field input:hover,.field select:hover{border-color:#3d485b}
+.field input:focus,.field select:focus{border-color:#d13b59;box-shadow:0 0 0 3px #d12d4b26;background:#0f1520}
+.field select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238993a4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+
+/* tabel, empty, notice */
+.empty::before{content:"";display:block;width:46px;height:46px;margin:0 auto 14px;border-radius:14px;border:1px dashed #3a4558;background:#10151e}
+.notice{border-left:3px solid #d13b59}
+.settingsrow{transition:background-color .18s}
+
+/* login */
+.loginbox{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff0d,0 30px 90px -20px #000c}
+.loginbox:before{content:"";position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,#ef4966,transparent)}
+.googlebtn{box-shadow:inset 0 -1px 0 #0000001a,0 1px 2px #0005}
+
+/* toast & modal */
+.toast{border-left:3px solid var(--red);max-width:min(340px,calc(100vw - 44px))}
+@media(max-width:720px){.toast{right:15px;left:15px;bottom:88px;max-width:none}}
+.modalback{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:#05070bb3}
+.modal{box-shadow:inset 0 1px 0 #ffffff0d,0 30px 80px -20px #000;animation:pop .22s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.close{width:32px;height:32px;border-radius:9px;line-height:1}
+@media(hover:hover){.close:hover{background:#ffffff0d;color:#fff}.settingsrow:hover{background:#ffffff04}}
+
+/* ===== Premium v3 ===== */
+:root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238993a4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 80% 55% at 70% 0,#000,transparent 70%);mask-image:radial-gradient(ellipse 80% 55% at 70% 0,#000,transparent 70%)}
+.main,.loginwrap{position:relative;z-index:1}
+
+/* ikon svg */
+.ico svg,.qico svg,.staticon svg,.iconbtn svg,.mobilebar span svg{display:block}
+.iconbtn{display:grid;place-items:center}
+.mobilebar span{display:grid;place-items:center;height:22px}
+
+/* tipografi */
+.heading{font-size:clamp(26px,3.2vw,38px);font-weight:760;letter-spacing:-.035em;line-height:1.1}
+.sub{font-size:14px;max-width:560px}
+.sectionhead h3{font-size:15px;letter-spacing:-.01em}
+.card h3{letter-spacing:-.02em}
+
+/* kartu */
+.card{border-radius:20px;padding:22px;background:linear-gradient(160deg,#161c28,#10141d);border-color:#222a39}
+.stats .card{overflow:hidden}
+.stats .card::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#d12d4b1c,transparent 70%);pointer-events:none}
+.staticon{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#33202c,#241823);color:#ff8fa3}
+.statvalue{font-size:28px;margin:16px 0 4px;letter-spacing:-.04em}
+
+/* hero */
+.hero{padding:34px 36px;border-radius:24px;background:radial-gradient(600px 240px at 100% 0,#d12d4b22,transparent 70%),linear-gradient(115deg,#21141e,#161922 60%,#151a25)}
+.hero h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;line-height:1.15;margin:10px 0}
+.hero p{font-size:14px}
+.herobtns{display:flex;gap:10px;flex-wrap:wrap}
+.herobtns .btn{padding:12px 18px;font-size:14px}
+
+/* server & akses cepat */
+.server{padding:20px;border-radius:18px;background:linear-gradient(160deg,#151b27,#10141d)}
+.server .num{display:inline-block;padding:3px 8px;border-radius:7px;background:#2a1a25;border:1px solid #4a2536}
+.server h4{font-size:16px;margin:12px 0 4px;letter-spacing:-.02em}
+.server.selected{background:linear-gradient(160deg,#27182a,#1a1420)}
+.status{padding:4px 10px;border-radius:99px;background:#65d6a014;border:1px solid #65d6a026}
+.quick{border-radius:18px;padding:18px;background:linear-gradient(160deg,#151b27,#10141d)}
+.quick small{display:block;margin-top:2px}
+
+/* tombol */
+.btn{border-radius:12px;padding:12px 18px;letter-spacing:-.01em;font-size:14px}
+.btn.ghost,.btn.secondary{padding:10px 16px;font-size:13px}
+
+/* form */
+.field input,.field select{border-radius:12px;padding:13px 14px;background-color:#0d121b}
+.field label{font-weight:550;letter-spacing:.01em}
+.field select{background-image:var(--chev);background-repeat:no-repeat;background-position:right 14px center}
+.field select:focus{background-image:var(--chev);background-repeat:no-repeat;background-position:right 14px center}
+
+/* sidebar */
+.brandmark{box-shadow:inset 0 1px 0 #ffffff40,0 8px 24px #b3214455}
+.sidebottom{margin:auto 0 0;padding:14px;border:1px solid #232b3a;border-radius:14px;background:#11151e}
+
+/* empty state */
+.empty{padding:52px 20px}
+
+/* login */
+.loginbox{border-radius:26px;padding:38px 34px}
+.googlebtn{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px}
+.or{display:flex;align-items:center;gap:12px;color:#657083;font-size:11px;letter-spacing:.06em;margin:20px 0 6px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.formerr{display:none;color:#ff8fa3;font-size:12px;margin:-4px 0 12px}.formerr.show{display:block}
+.field input.bad{border-color:#d13b59}
+.googlebtn:disabled{opacity:.6;pointer-events:none}
+@media(max-width:720px){.loginbox{padding:28px 22px}.hero{padding:26px 22px}}
+
+/* ===== Alive v4 ===== */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.5;will-change:transform}
+.o1{width:380px;height:380px;background:#d12d4b33;top:-120px;right:-60px;animation:drift1 22s ease-in-out infinite alternate}
+.o2{width:320px;height:320px;background:#8f183340;bottom:-140px;left:20%;animation:drift2 28s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-120px,160px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(140px,-120px) scale(1.2)}}
+@media(max-width:720px){.orb{filter:blur(60px);opacity:.35}}
+
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:30;background:linear-gradient(90deg,#d12d4b,#ff8fa3);box-shadow:0 0 10px #d12d4b99;opacity:0;pointer-events:none}
+.progress.run{opacity:1;animation:prog .6s var(--ease) forwards}
+@keyframes prog{0%{width:0}70%{width:85%}100%{width:100%;opacity:0}}
+
+.reveal{opacity:0}
+.reveal.in{opacity:1;animation:rise .6s var(--ease) backwards;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.app{animation:fadeIn .5s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.loginbox{animation:rise .7s var(--ease) both}
+.loginbrand .brandmark{animation:breath 4s ease-in-out infinite}
+@keyframes breath{50%{box-shadow:inset 0 1px 0 #ffffff40,0 8px 40px #d12d4b88}}
+
+.hero:before{animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(50px,24px) scale(1.2);opacity:.75}}
+.hero:after{animation:float 8s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(16px) rotate(2deg)}}
+
+.avatar{position:relative}
+.avatar::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid var(--bg)}
+
+.btn,.googlebtn,.quick{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:#ffffff40;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),#ffffff0f,transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+@media(hover:hover){.spot:hover::before{opacity:1}.nav button:hover .ico{transform:scale(1.08)}}
+
+/* ===== Scroll alive v5 ===== */
+.main{padding-top:0;--px:clamp(18px,4vw,52px)}
+@media(max-width:1000px){.main{--px:25px}}
+@media(max-width:720px){.main{--px:15px}}
+.topbar{position:sticky;top:0;z-index:8;padding:27px 0 18px;margin-bottom:30px}
+@media(max-width:720px){.topbar{padding-top:18px;margin-bottom:23px}}
+.topbar::before{content:"";position:absolute;inset:0 calc(-1*var(--px));z-index:-1;background:#0b0d12cc;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid #1f2634;opacity:0;transition:opacity .25s var(--ease)}
+.topbar.scrolled::before{opacity:1}
+.topbar.scrolled{border-bottom-color:transparent}
+
+.sprog{position:fixed;top:0;left:0;right:0;height:2px;z-index:29;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#d12d4b,#ff8fa3);pointer-events:none}
+.progress{top:3px}
+
+.o1{translate:0 calc(var(--sy,0)*-.1px)}
+.o2{translate:0 calc(var(--sy,0)*-.18px)}
+#page-dashboard .hero{transform-origin:50% 0;translate:0 calc(var(--hp,0)*26px);scale:calc(1 - var(--hp,0)*.035)}
+#page-dashboard .hero.reveal.in{opacity:calc(1 - var(--hp,0)*.5)}
+
+.sectionhead.reveal.in{animation-name:slideIn}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.server.reveal.in{animation-name:pop}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.marquee.reveal.in{animation-name:fadeIn}
+
+.marquee{margin:28px 0 4px;padding:14px 0;overflow:hidden;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;align-items:center;width:max-content;animation:marq 40s linear infinite}
+.track>*{flex:none;margin-right:28px}
+.track span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8993a4;font-weight:600}
+.track i{width:6px;height:6px;background:var(--red);transform:rotate(45deg);border-radius:1px}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-33.3333%)}}
+
+.totop{position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:14px;border:1px solid #3a4558;background:#161c28ee;color:#e8ebf1;display:grid;place-items:center;z-index:9;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease),border-color .2s,color .2s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop.show:active{transform:scale(.94)}
+@media(max-width:720px){.totop{bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media(hover:hover){.totop:hover{border-color:#854052;color:#ff9bae}}
+
+@media(prefers-reduced-motion:reduce){.orb,.hero:before,.hero:after,.dot,.loginbrand .brandmark,.track{animation:none!important}.o1,.o2{translate:none}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="progress" id="prog"></div>
+<div id="login" class="loginwrap">
+  <div class="loginbox">
+    <div class="loginbrand"><div class="brand"><div class="brandmark">K</div><div><strong>KHAZEN</strong><small>N O K O S</small></div></div></div>
+    <div class="eyebrow" style="text-align:center">WELCOME BACK</div>
+    <h1>Masuk ke Khazen</h1>
+    <p>Akses dashboard layanan digital kamu dalam satu tempat.</p>
+    <button class="googlebtn" onclick="googleLogin()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.9z"/></svg>Lanjutkan dengan Google</button>
+    <div class="or"><span>ATAU DENGAN EMAIL</span></div>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="nama@email.com"></div>
+    <div class="field"><label for="password">Kata sandi</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi"></div>
+    <div class="formerr" id="loginErr" role="alert"></div>
+    <button class="btn" style="width:100%" onclick="emailLogin()">Masuk</button>
+    <div class="demo">MODE PRATINJAU · AUTENTIKASI BELUM DIHUBUNGKAN</div>
+  </div>
+</div>
+<div id="app" class="app" style="display:none">
+<div class="sprog" id="sprog"></div><button class="totop" id="totop" aria-label="Kembali ke atas" onclick="window.scrollTo({top:0,behavior:'smooth'})"></button>
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">K</div><div><strong>KHAZEN</strong><small>N O K O S</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="buy"><span class="ico">＋</span>Beli nomor</button>
+    <button data-page="topup"><span class="ico">▣</span>Top up saldo</button>
+    <button data-page="balance"><span class="ico">↗</span>Riwayat saldo</button>
+    <button data-page="orders"><span class="ico">▤</span>Riwayat order</button>
+  </nav>
+  <div class="navlabel" style="margin-top:18px">PREFERENCES</div>
+  <nav class="nav">
+    <button data-page="support"><span class="ico">◉</span>Bantuan</button>
+    <button data-page="settings"><span class="ico">⚙</span>Pengaturan</button>
+  </nav>
+  <div class="sidebottom"><b>KHΛZEN NOKOS</b>Digital services dashboard<br>© 2026 Khazen</div>
+</aside>
+<main class="main">
+  <header class="topbar"><div><div class="mobiletitle">KHAZEN <span style="color:#e34c69">NOKOS</span></div><div class="crumb">Workspace / <b id="crumb">Dashboard</b></div></div><div class="topright"><button class="iconbtn" title="Notifikasi" onclick="notify('Belum ada notifikasi baru')">♧</button><div class="avatar">K</div><span class="userlabel" style="font-size:12px;color:#cbd1dc" id="uname">Khazen User</span></div></header>
+  <section class="page active" id="page-dashboard">
+    <div class="eyebrow">CONTROL CENTER</div><h1 class="heading">Dashboard</h1><p class="sub" id="greet">Ringkasan aktivitas akun kamu.</p>
+    <div class="hero"><div class="eyebrow">KHΛZEN DIGITAL SERVICES</div><h2>Everything, in one place.</h2><p>Kelola layanan, saldo, dan pesanan dengan pengalaman yang lebih sederhana dan teratur.</p><div class="herobtns"><button class="btn" onclick="go('buy')">Jelajahi layanan&nbsp; →</button><button class="btn secondary" onclick="go('topup')">Top up saldo</button></div></div>
+    <div class="stats">
+      <div class="card"><div class="stathead">Total saldo <span class="staticon">◈</span></div><div class="statvalue">Rp 0</div><div class="statfoot">Saldo akun saat ini</div></div>
+      <div class="card"><div class="stathead">Total pesanan <span class="staticon">▤</span></div><div class="statvalue">0</div><div class="statfoot">Seluruh transaksi</div></div>
+      <div class="card"><div class="stathead">Status akun <span class="staticon">✓</span></div><div class="statvalue" style="font-size:20px">Preview</div><div class="statfoot">Mode demonstrasi</div></div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+    <div class="sectionhead"><h3>Pilih server</h3><button class="btn ghost" onclick="go('buy')">Lihat semua →</button></div>
+    <div class="servers">
+      <div class="server" onclick="chooseServer(this,1)"><div class="num">SERVER 01</div><h4>Primary Node</h4><p>Server utama · integrasi menunggu API</p><div class="status"><i class="dot"></i> Siap dikonfigurasi</div></div>
+      <div class="server" onclick="chooseServer(this,2)"><div class="num">SERVER 02</div><h4>Secondary Node</h4><p>Server alternatif · integrasi menunggu API</p><div class="status"><i class="dot"></i> Siap dikonfigurasi</div></div>
+      <div class="server" onclick="chooseServer(this,3)"><div class="num">SERVER 03</div><h4>Global Node</h4><p>Server tambahan · integrasi menunggu API</p><div class="status"><i class="dot"></i> Siap dikonfigurasi</div></div>
+    </div>
+    <div class="sectionhead"><h3>Akses cepat</h3></div>
+    <div class="quickgrid">
+      <button class="quick" onclick="go('buy')"><div class="qico">＋</div><b>Beli nomor</b><small>Lihat layanan tersedia</small></button>
+      <button class="quick" onclick="go('topup')"><div class="qico">▣</div><b>Top up saldo</b><small>Instruksi pembayaran</small></button>
+      <button class="quick" onclick="go('orders')"><div class="qico">▤</div><b>Pesanan</b><small>Pantau aktivitas order</small></button>
+      <button class="quick" onclick="go('support')"><div class="qico">◉</div><b>Customer service</b><small>Hubungi tim bantuan</small></button>
+    </div>
+  </section>
+  <section class="page" id="page-buy">
+    <div class="eyebrow">SERVICE CATALOG</div><h1 class="heading">Beli nomor</h1><p class="sub">Pilih server dan lihat layanan yang tersedia setelah API resmi dihubungkan.</p>
+    <div class="card" style="margin-top:22px"><h3 style="margin:0 0 4px">Konfigurasi pesanan</h3><p class="muted" style="font-size:12px;margin:0">Pilih server, layanan, dan negara.</p>
+      <div class="field"><label>Server</label><select id="server"><option>Server 1 — Primary Node</option><option>Server 2 — Secondary Node</option><option>Server 3 — Global Node</option></select></div>
+      <div class="field"><label>Layanan</label><select id="service"><option>WhatsApp</option><option>Telegram</option><option>Signal</option><option>Layanan lainnya (menunggu API)</option></select></div>
+      <div class="field"><label>Negara</label><select id="country"><option>Indonesia (+62)</option><option>Malaysia (+60)</option><option>United States (+1)</option><option>United Kingdom (+44)</option><option>India (+91)</option><option>Philippines (+63)</option><option>Thailand (+66)</option><option>Vietnam (+84)</option><option>Brazil (+55)</option><option>Turkey (+90)</option></select></div>
+      <button class="btn" onclick="notify('Katalog belum terhubung. Tambahkan API penyedia yang resmi terlebih dahulu.')">Periksa ketersediaan&nbsp; →</button>
+    </div>
+    <div class="notice">Katalog ini masih berupa pratinjau. Nomor, harga, stok, dan proses verifikasi belum aktif sampai integrasi penyedia yang sah selesai dikonfigurasi.</div>
+  </section>
+  <section class="page" id="page-topup">
+    <div class="eyebrow">ADD FUNDS</div><h1 class="heading">Top up saldo</h1><p class="sub">Isi saldo melalui instruksi pembayaran yang akan dikonfigurasi.</p>
+    <div class="contentgrid" style="margin-top:22px">
+      <div class="card"><h3 style="margin-top:0">Buat permintaan top up</h3><div class="field"><label>Nominal (IDR)</label><input id="amount" type="number" min="1000" placeholder="Contoh: 50000"></div><button class="btn" onclick="makeTopup()">Buat instruksi</button><div class="notice">QRIS milik admin akan ditampilkan di area ini setelah gambar QRIS diberikan dan sistem pembayaran dikonfigurasi.</div></div>
+      <div class="card"><div class="eyebrow">PAYMENT METHOD</div><h3>QRIS</h3><div style="height:190px;border:1px dashed #465064;border-radius:14px;display:grid;place-items:center;margin:17px 0;background:#0e131b;text-align:center;padding:20px"><div><div style="font-size:35px">▦</div><b style="font-size:12px">QRIS belum ditambahkan</b><div class="muted" style="font-size:11px">Menunggu gambar QRIS kamu</div></div></div><div class="muted" style="font-size:11px">Pastikan nominal dan tujuan pembayaran sesuai instruksi resmi.</div></div>
+    </div>
+  </section>
+  <section class="page" id="page-balance">
+    <div class="eyebrow">WALLET ACTIVITY</div><h1 class="heading">Riwayat saldo</h1><p class="sub">Catatan perubahan saldo akun.</p><div class="card" style="margin-top:22px;padding:0"><div class="empty">Belum ada aktivitas saldo.</div></div>
+  </section>
+  <section class="page" id="page-orders">
+    <div class="eyebrow">ORDER MANAGEMENT</div><h1 class="heading">Riwayat order</h1><p class="sub">Pantau status pesanan kamu.</p><div class="card" style="margin-top:22px;padding:0"><div class="empty">Belum ada pesanan.</div></div>
+  </section>
+  <section class="page" id="page-support">
+    <div class="eyebrow">WE ARE HERE TO HELP</div><h1 class="heading">Pusat bantuan</h1><p class="sub">Hubungi admin melalui kanal dukungan resmi.</p>
+    <div class="contentgrid" style="margin-top:22px"><div class="card"><div class="staticon">➤</div><h3>Telegram admin</h3><p class="muted" style="font-size:12px">Chat langsung dengan admin lewat Telegram.</p><a class="btn secondary" href="https://t.me/khazenofficiaal666" target="_blank" rel="noopener">Hubungi Telegram</a></div><div class="card"><div class="staticon">◉</div><h3>WhatsApp support</h3><p class="muted" style="font-size:12px">Chat langsung dengan admin lewat WhatsApp.</p><a class="btn secondary" href="https://wa.me/62895330077886" target="_blank" rel="noopener">Hubungi WhatsApp</a></div></div>
+  </section>
+  <section class="page" id="page-settings">
+    <div class="eyebrow">ACCOUNT PREFERENCES</div><h1 class="heading">Pengaturan</h1><p class="sub">Kelola informasi dan preferensi akun.</p>
+    <div class="card" style="margin-top:22px">
+      <div class="settingsrow"><div><b>Nama pengguna</b><small id="unameSmall">Khazen User</small></div><button class="btn ghost" onclick="openModal('username')">Ubah</button></div>
+      <div class="settingsrow"><div><b>Kata sandi</b><small>Perbarui keamanan akun</small></div><button class="btn ghost" onclick="openModal('password')">Ubah</button></div>
+      <div class="settingsrow"><div><b>Notifikasi browser</b><small>Pengingat perubahan status pesanan</small></div><button class="btn secondary" onclick="enableNotifications()">Aktifkan</button></div>
+      <div class="settingsrow"><div><b>Telegram admin</b><small>Hubungi admin lewat Telegram</small></div><a class="btn ghost" href="https://t.me/khazenofficiaal666" target="_blank" rel="noopener">Buka</a></div>
+      <div class="settingsrow"><div><b>Keluar akun</b><small>Akhiri sesi di perangkat ini</small></div><button class="btn ghost" onclick="logout()">Keluar</button></div>
+    </div>
+  </section>
+</main>
+<nav class="mobilebar">
+  <button class="active" data-page="dashboard"><span>▦</span>Home</button><button data-page="buy"><span>＋</span>Beli</button><button data-page="topup"><span>▣</span>Top up</button><button data-page="orders"><span>▤</span>Order</button><button data-page="settings"><span>⚙</span>Akun</button>
+</nav>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modalback" id="modalback"><div class="modal">
+  <div class="modalhead"><h3 id="modalTitle">Ubah</h3><button class="close" aria-label="Tutup" onclick="closeModal()">×</button></div>
+  <div class="field" id="modalField"><label id="modalLabel"></label><input id="modalInput"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px"><button class="btn ghost" onclick="closeModal()">Batal</button><button class="btn" onclick="saveModal()">Simpan</button></div>
+</div></div>
+<script>
+var PAGES={dashboard:'Dashboard',buy:'Beli nomor',topup:'Top up saldo',balance:'Riwayat saldo',orders:'Riwayat order',support:'Bantuan',settings:'Pengaturan'};
+var $=function(id){return document.getElementById(id)},modalMode='',toastT;
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+function notify(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2600)}
+function go(p){
+  document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('active',s.id==='page-'+p)});
+  document.querySelectorAll('[data-page]').forEach(function(b){b.classList.toggle('active',b.dataset.page===p)});
+  $('crumb').textContent=PAGES[p]||'';window.scrollTo({top:0});revealPage(p);progress()
+}
+document.querySelectorAll('[data-page]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.page)})});
+function setUser(n){$('uname').textContent=n;$('unameSmall').textContent=n;var av=document.querySelector('.avatar');if(av)av.textContent=n.charAt(0).toUpperCase()}
+function showApp(){var was=$('app').style.display==='block';$('login').style.display='none';$('app').style.display='block';var n=store('khazen_user');if(n)setUser(n);greet();if(!was)revealPage('dashboard')}
+function loginErr(m,ids){var e=$('loginErr');e.textContent=m;e.classList.toggle('show',!!m);['email','password'].forEach(function(i){$(i).classList.toggle('bad',!!m&&ids.indexOf(i)>-1)})}
+function emailLogin(){
+  var em=$('email').value.trim(),pw=$('password').value;
+  if(fbConfigured()){notify('Login email belum diaktifkan. Gunakan Google.');return}
+  if(!em){loginErr('Email wajib diisi.',['email']);$('email').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){loginErr('Format email belum benar.',['email']);$('email').focus();return}
+  if(pw.length<6){loginErr('Kata sandi minimal 6 karakter.',['password']);$('password').focus();return}
+  loginErr('',[]);
+  if(!store('khazen_user'))store('khazen_user',em.split('@')[0]);
+  store('khazen_session','1');showApp()
+}
+var FB_CFG={apiKey:'AIzaSyD0OGKn-WIjF1VjpAlNiS0qWUqHDZzZBZY',authDomain:'khazen-nokos.firebaseapp.com',projectId:'khazen-nokos',appId:'1:14068648003:web:2803ec01974f174c236cf6'};
+var fbReady=null;
+function fbConfigured(){return !!(FB_CFG.apiKey&&FB_CFG.authDomain&&FB_CFG.projectId&&FB_CFG.appId)}
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('gagal memuat '+src))};document.head.appendChild(s)})}
+function initFirebase(){
+  if(fbReady)return fbReady;
+  var base='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
+  fbReady=loadScript(base+'firebase-app-compat.js').then(function(){return loadScript(base+'firebase-auth-compat.js')}).then(function(){firebase.initializeApp(FB_CFG);return firebase.auth()}).catch(function(e){fbReady=null;throw e});
+  return fbReady
+}
+function onAuthed(u){
+  var n=u.displayName||(u.email||'').split('@')[0]||'Khazen User';
+  if(!store('khazen_user'))store('khazen_user',n);
+  store('khazen_session','1');showApp()
+}
+function googleLogin(){
+  if(!fbConfigured()){notify('Firebase belum dikonfigurasi. Isi FB_CFG di bagian script.');return}
+  var b=document.querySelector('.googlebtn');b.disabled=true;
+  initFirebase().then(function(auth){
+    var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+    store('khazen_pending','1');return auth.signInWithPopup(p)
+  }).then(function(r){store('khazen_pending',null);onAuthed(r.user)}).catch(function(e){store('khazen_pending',null);
+    var m={'auth/popup-closed-by-user':'Login dibatalkan.','auth/cancelled-popup-request':'Login dibatalkan.','auth/popup-blocked':'Popup diblokir browser. Izinkan popup lalu coba lagi.','auth/unauthorized-domain':'Domain ini belum diizinkan di Firebase.','auth/network-request-failed':'Koneksi bermasalah. Coba lagi.'}[e&&e.code]||'Login Google gagal. Coba lagi.';
+    notify(m+(e&&e.code?' ['+e.code+']':''))
+  }).then(function(){b.disabled=false})
+}
+['email','password'].forEach(function(i){$(i).addEventListener('input',function(){loginErr('',[])});$(i).addEventListener('keydown',function(e){if(e.key==='Enter')emailLogin()})});
+function logout(){
+  store('khazen_session',null);
+  if(fbConfigured()){store('khazen_user',null);if(fbReady)fbReady.then(function(a){return a.signOut()}).catch(function(){})}
+  $('app').style.display='none';$('login').style.display='grid';$('password').value=''
+}
+function chooseServer(el,n){
+  document.querySelectorAll('.server').forEach(function(s){s.classList.remove('selected')});el.classList.add('selected');
+  $('server').selectedIndex=n-1;notify('Server '+n+' dipilih')
+}
+function makeTopup(){
+  var v=parseInt($('amount').value,10);
+  if(!v||v<1000){notify('Masukkan nominal minimal Rp 1.000');return}
+  notify('Instruksi untuk Rp '+v.toLocaleString('id-ID')+' menunggu QRIS dikonfigurasi')
+}
+function openModal(m){
+  modalMode=m;var u=m==='username';
+  $('modalTitle').textContent=u?'Ubah nama pengguna':'Ubah kata sandi';
+  $('modalLabel').textContent=u?'Nama pengguna baru':'Kata sandi baru';
+  var i=$('modalInput');i.type=u?'text':'password';i.value=u?$('uname').textContent:'';
+  i.placeholder=u?'Nama kamu':'Minimal 6 karakter';
+  $('modalback').classList.add('show');setTimeout(function(){i.focus()},50)
+}
+function closeModal(){$('modalback').classList.remove('show')}
+function saveModal(){
+  var v=$('modalInput').value.trim();
+  if(modalMode==='username'){
+    if(!v){notify('Nama tidak boleh kosong');return}
+    setUser(v);store('khazen_user',v);notify('Nama pengguna disimpan')
+  }else{
+    if(v.length<6){notify('Kata sandi minimal 6 karakter');return}
+    notify('Pratinjau: kata sandi baru belum tersimpan ke server')
+  }
+  closeModal()
+}
+$('modalback').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();if(e.key==='Enter'&&$('modalback').classList.contains('show'))saveModal()});
+function enableNotifications(){
+  if(!('Notification' in window)){notify('Browser ini belum mendukung notifikasi');return}
+  Notification.requestPermission().then(function(p){notify(p==='granted'?'Notifikasi diaktifkan':'Izin notifikasi ditolak')})
+}
+var IC={
+'▦':'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+'＋':'<path d="M12 5v14M5 12h14"/>',
+'▣':'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>',
+'↗':'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+'▤':'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+'◉':'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+'chat':'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+'⚙':'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+'◈':'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v1.8M12 15.7v1.8M14.5 9.5c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.8 0 2.4 5 1.2 5 3.6 0 1.1-1.1 1.8-2.5 1.8-1.1 0-2-.4-2.5-1.2"/>',
+'✓':'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+'➤':'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+'♧':'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+'qr':'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v3M14 20h3M21 20h0"/>'
+};
+function svg(p,s){s=s||18;return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+document.querySelectorAll('.ico,.qico,.staticon,.mobilebar span,.iconbtn').forEach(function(el){
+  var g=el.textContent.trim();
+  if(g==='◉'&&el.closest('#page-support'))g='chat';
+  if(IC[g])el.innerHTML=svg(IC[g],el.classList.contains('mobilebar')?20:18)
+});
+function greet(){var h=new Date().getHours(),s=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam',n=($('uname').textContent||'').split(' ')[0];$('greet').textContent=s+(n?', '+n:'')+'. Ringkasan aktivitas akun kamu.'}
+var _su=setUser;setUser=function(n){_su(n);greet()};
+function progress(){var p=$('prog');p.classList.remove('run');void p.offsetWidth;p.classList.add('run')}
+document.querySelectorAll('.card,.server,.quick').forEach(function(el){el.classList.add('spot')});
+document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.spot');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+document.addEventListener('pointerdown',function(e){
+  var b=e.target.closest&&e.target.closest('.btn,.googlebtn,.quick');if(!b||b.disabled)return;
+  var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');
+  s.className='ripple';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(function(){s.remove()},650)
+});
+IC.up='<path d="M12 19V5M5 12l7-7 7 7"/>';
+var ttb=$('totop');if(ttb)ttb.innerHTML=svg(IC.up,18);
+(function(){var t=$('track');if(!t)return;var w=['Beli nomor','Top up saldo','Riwayat order','Bantuan admin'],h='';for(var c=0;c<3;c++)for(var r=0;r<2;r++)w.forEach(function(x){h+='<span>'+x+'</span><i></i>'});t.innerHTML=h})();
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+function revealPage(p){
+  var sec=$('page-'+p);if(!sec)return;var seq=0;
+  sec.querySelectorAll('.hero,.card,.server,.quick,.sectionhead,.marquee').forEach(function(el){
+    el.classList.remove('in');el.classList.add('reveal');void el.offsetWidth;
+    if(!io){el.classList.add('in');return}
+    var inView=el.getBoundingClientRect().top<window.innerHeight;
+    var sib=Array.prototype.indexOf.call(el.parentNode.children,el);
+    el.style.setProperty('--d',(inView?Math.min(seq++*60,420):(sib%4)*70)+'ms');
+    io.observe(el)
+  })
+}
+var scrollTick=false;
+function onScroll(){
+  if(scrollTick)return;scrollTick=true;
+  requestAnimationFrame(function(){
+    scrollTick=false;
+    var y=window.scrollY||0,h=document.documentElement.scrollHeight-window.innerHeight;
+    document.documentElement.style.setProperty('--sy',y);
+    var sp=$('sprog');if(sp)sp.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
+    var tb=document.querySelector('.topbar');if(tb)tb.classList.toggle('scrolled',y>10);
+    var tt=$('totop');if(tt)tt.classList.toggle('show',y>500);
+    var hero=document.querySelector('#page-dashboard .hero');
+    if(hero&&hero.offsetHeight){hero.style.setProperty('--hp',Math.min(Math.max(y/(hero.offsetHeight+120),0),1))}
+  })
+}
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);
+var qrBox=document.querySelector('#page-topup div[style*="font-size:35px"]');
+if(qrBox){qrBox.style.color='#657083';qrBox.style.marginBottom='8px';qrBox.innerHTML=svg(IC.qr,40)}
+if(fbConfigured()){
+  var dm=document.querySelector('.demo');if(dm)dm.textContent='LOGIN GOOGLE AKTIF';
+  initFirebase().then(function(a){var first=true;a.onAuthStateChanged(function(u){if(u){store('khazen_pending',null);onAuthed(u)}else if(first&&store('khazen_pending')==='1'){store('khazen_pending',null);notify('Login Google terputus karena halaman dimuat ulang. Coba lagi.')}first=false})}).catch(function(){notify('Firebase gagal dimuat. Cek koneksi internet.')})
+}else if(store('khazen_session')==='1')showApp();
+</script>
+</body>
+</html>
